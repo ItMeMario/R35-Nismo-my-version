@@ -3,11 +3,51 @@ import Codeware.*
 @addField(VehicleObject)
 private let skyLB35Motor: ref<SkyLB35Engine>;
 
+@addMethod(VehicleObject)
+private func IsSkyLB35() -> Bool {
+  let id = this.GetRecordID();
+  return Equals(id, t"Vehicle.sky_lb35gtrr_bronze") || Equals(id, t"Vehicle.sky_lb35gtrr_nismo");
+}
+
+@addMethod(VehicleObject)
+public func SkyLB35SyncHighBeams(isHighBeam: Bool) -> Void {
+  if !this.IsAttached() || this.IsDestroyed() { return; }
+  let left = this.FindComponentByName(n"head_light_left_03") as vehicleLightComponent;
+  let right = this.FindComponentByName(n"head_light_right_03") as vehicleLightComponent;
+  if IsDefined(left) {
+    if isHighBeam {
+      left.Toggle(true);
+      left.ToggleLight(true);
+    } else {
+      left.ToggleLight(false);
+      left.Toggle(false);
+    }
+  }
+  if IsDefined(right) {
+    if isHighBeam {
+      right.Toggle(true);
+      right.ToggleLight(true);
+    } else {
+      right.ToggleLight(false);
+      right.Toggle(false);
+    }
+  }
+}
+
+@addMethod(VehicleObject)
+protected cb func skyLB35_OnChangeHeadLightModeEvent(evt: ref<vehicleChangeHeadLightModeEvent>) {
+  if !this.IsSkyLB35() { return; }
+  let vehiclePS = this.GetVehiclePS();
+  if !IsDefined(vehiclePS) { return; }
+  let ctrlPS = vehiclePS.GetVehicleControllerPS();
+  if !IsDefined(ctrlPS) { return; }
+  this.SkyLB35SyncHighBeams(Equals(ctrlPS.GetHeadLightMode(), vehicleELightMode.HighBeams));
+}
+
 @wrapMethod(VehicleObject)
 protected cb func OnGameAttached() -> Bool {
   let result = wrappedMethod();
-  let id = this.GetRecordID();
-  if Equals(id, t"Vehicle.sky_lb35gtrr_bronze") || Equals(id, t"Vehicle.sky_lb35gtrr_nismo") {
+  if this.IsSkyLB35() {
     if IsDefined(this.skyLB35Motor) { this.skyLB35Motor.Close(); }
     this.skyLB35Motor = new SkyLB35Engine();
     this.skyLB35Motor.Bind(this);
@@ -40,6 +80,27 @@ public class SkyLB35Engine extends DelayCallback {
   private func RefreshHeight(v: ref<VehicleObject>, seated: Bool) -> Void {}
   private let viewOn: Bool;
   private let viewCounter: Int32;
+  private let lastBeamMode: Int32;
+
+  private func SyncHighBeams(v: ref<VehicleObject>) -> Void {
+    let vehiclePS = v.GetVehiclePS();
+    if !IsDefined(vehiclePS) { return; }
+    let ctrlPS = vehiclePS.GetVehicleControllerPS();
+    if !IsDefined(ctrlPS) { return; }
+    let mode = ctrlPS.GetHeadLightMode();
+    let modeInt = EnumInt(mode);
+    let isHighBeam = Equals(mode, vehicleELightMode.HighBeams);
+    let left = v.FindComponentByName(n"head_light_left_03") as vehicleLightComponent;
+    let right = v.FindComponentByName(n"head_light_right_03") as vehicleLightComponent;
+    if !IsDefined(left) && !IsDefined(right) { return; }
+    let needsSync = modeInt != this.lastBeamMode
+      || (IsDefined(left) && NotEquals(left.IsEnabled(), isHighBeam))
+      || (IsDefined(right) && NotEquals(right.IsEnabled(), isHighBeam));
+    if needsSync {
+      this.lastBeamMode = modeInt;
+      v.SkyLB35SyncHighBeams(isHighBeam);
+    }
+  }
 
   @if(ModuleExists("ModSettingsModule"))
   private func FeedAllowed() -> Bool {
@@ -95,6 +156,7 @@ public class SkyLB35Engine extends DelayCallback {
 
   public func Bind(v: ref<VehicleObject>) -> Void {
     this.car = v;
+    this.lastBeamMode = -1;
     this.Later(.12);
   }
 
@@ -117,6 +179,7 @@ public class SkyLB35Engine extends DelayCallback {
     if !IsDefined(p) || !p.IsAttached() { this.RearFeed(false); this.Later(.25); return; }
     seated = p.GetMountedVehicle() == v;
     this.RefreshHeight(v, seated);
+    this.SyncHighBeams(v);
     this.RearFeed(seated && IsDefined(v.GetCameraManager()) && !v.GetCameraManager().IsTPPActive());
     dist = Vector4.Distance(p.GetWorldPosition(),v.GetWorldPosition());
     if !seated && dist > 70.0 {
