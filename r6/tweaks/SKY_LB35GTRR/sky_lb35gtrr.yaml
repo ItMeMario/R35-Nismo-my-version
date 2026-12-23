@@ -124,8 +124,8 @@ Vehicle.sky_lb35gtrr_nismo_drive:
 Vehicle.sky_lb35gtrr_bronze:
   $base: Vehicle.v_sport2_porsche_911turbo_player
   entityTemplatePath: sky\vehicles\lb_35gtrr\sky_lb35gtrr.ent
-  player_audio_resource: v_car_mizutani_shion_sport
-  traffic_audio_resource: v_car_mizutani_shion_traffic
+  player_audio_resource: sdh0_rev_nissan_gtr_r35_type1
+  traffic_audio_resource: sdh0_rev_nissan_gtr_r35_type1_traffic
   appearanceName: sky_lb35gtrr_bronze
   customizableAppearance: sky_lb35gtrr_bronze
   destroyedAppearance: sky_lb35gtrr_bronze
