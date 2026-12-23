@@ -1,0 +1,203 @@
+UIIcon.sky_lb35gtrr_bronze_icon:
+  $type: UIIcon_Record
+  atlasResourcePath: sky\vehicles\lb_35gtrr\ui\sky_lb35gtrr_icons.inkatlas
+  atlasPartName: sky_lb35gtrr_bronze
+
+UIIcon.sky_lb35gtrr_nismo_icon:
+  $type: UIIcon_Record
+  atlasResourcePath: sky\vehicles\lb_35gtrr\ui\sky_lb35gtrr_icons.inkatlas
+  atlasPartName: sky_lb35gtrr_nismo
+
+Vehicle.sky_lb_nissan:
+  $type: VehicleManufacturer_Record
+  enumName: Nissan
+
+Vehicle.sky_lb35gtrr_data:
+  $type: VehicleUIData
+  horsepower: 820
+  mass: 1720
+  productionYear: "2077"
+  info: LocKey#sky_lb35gtrr_info
+
+Vehicle.sky_lb35gtrr_engine:
+  $base: Vehicle.VehicleEngineData_4_SportPlus
+  gearCurvesPath: base\gameplay\vehicles\curves\engine_torque\med_balanced_na.curveset
+  resistanceTorque: 250.0
+  engineMaxTorque: 658.0
+  finalGearTorqueDecimationScalor: 0.93
+  gears:
+    - $type: VehicleGear
+      minSpeed: 0.0
+      maxSpeed: 10.0
+      minEngineRPM: 800.0
+      maxEngineRPM: 5200.0
+      torqueMultiplier: 1.0
+    - $type: VehicleGear
+      minSpeed: 0.0
+      maxSpeed: 14.0
+      minEngineRPM: 800.0
+      maxEngineRPM: 5800.0
+      torqueMultiplier: 1.0
+    - $type: VehicleGear
+      minSpeed: 13.0
+      maxSpeed: 21.0
+      minEngineRPM: 2500.0
+      maxEngineRPM: 6000.0
+      torqueMultiplier: 0.67
+    - $type: VehicleGear
+      minSpeed: 20.0
+      maxSpeed: 27.4
+      minEngineRPM: 2900.0
+      maxEngineRPM: 6050.0
+      torqueMultiplier: 0.46
+    - $type: VehicleGear
+      minSpeed: 26.0
+      maxSpeed: 32.0
+      minEngineRPM: 3000.0
+      maxEngineRPM: 6050.0
+      torqueMultiplier: 0.34
+    - $type: VehicleGear
+      minSpeed: 31.0
+      maxSpeed: 36.0
+      minEngineRPM: 3100.0
+      maxEngineRPM: 6100.0
+      torqueMultiplier: 0.29
+    - $type: VehicleGear
+      minSpeed: 35.0
+      maxSpeed: 39.0
+      minEngineRPM: 3200.0
+      maxEngineRPM: 5900.0
+      torqueMultiplier: 0.25
+    - $type: VehicleGear
+      minSpeed: 38.0
+      maxSpeed: 43.0
+      minEngineRPM: 3300.0
+      maxEngineRPM: 7100.0
+      torqueMultiplier: 0.225
+
+Vehicle.sky_lb35gtrr_bronze_front:
+  $base: Vehicle.VehicleWheelDrivingPreset_TurboR_VTech_Front
+  wheelsVerticalOffset: 0.0
+  logicalSuspensionCompressionLength: 0.43
+  visualSuspensionDroop: 0.11
+
+Vehicle.sky_lb35gtrr_bronze_rear:
+  $base: Vehicle.VehicleWheelDrivingPreset_TurboR_VTech_Rear
+  wheelsVerticalOffset: 0.01092
+  logicalSuspensionCompressionLength: 0.45
+  visualSuspensionDroop: 0.09
+
+Vehicle.sky_lb35gtrr_bronze_wheels:
+  $base: Vehicle.VehicleWheelDrivingSetup_4_RWD
+  frontPreset: Vehicle.sky_lb35gtrr_bronze_front
+  backPreset: Vehicle.sky_lb35gtrr_bronze_rear
+
+Vehicle.sky_lb35gtrr_bronze_drive:
+  $base: Vehicle.VehicleDriveModelData_TurboR_VTech
+  total_mass: 1720.0
+  chassis_mass: 1720.0
+  wheelSetup: Vehicle.sky_lb35gtrr_bronze_wheels
+
+Vehicle.sky_lb35gtrr_nismo_front:
+  $base: Vehicle.VehicleWheelDrivingPreset_TurboR_VTech_Front
+  wheelsVerticalOffset: 0.0
+  logicalSuspensionCompressionLength: 0.43
+  visualSuspensionDroop: 0.11
+
+Vehicle.sky_lb35gtrr_nismo_rear:
+  $base: Vehicle.VehicleWheelDrivingPreset_TurboR_VTech_Rear
+  wheelsVerticalOffset: 0.01092
+  logicalSuspensionCompressionLength: 0.45
+  visualSuspensionDroop: 0.09
+
+Vehicle.sky_lb35gtrr_nismo_wheels:
+  $base: Vehicle.VehicleWheelDrivingSetup_4_RWD
+  frontPreset: Vehicle.sky_lb35gtrr_nismo_front
+  backPreset: Vehicle.sky_lb35gtrr_nismo_rear
+
+Vehicle.sky_lb35gtrr_nismo_drive:
+  $base: Vehicle.VehicleDriveModelData_TurboR_VTech
+  total_mass: 1720.0
+  chassis_mass: 1720.0
+  wheelSetup: Vehicle.sky_lb35gtrr_nismo_wheels
+
+Vehicle.sky_lb35gtrr_bronze:
+  $base: Vehicle.v_sport2_porsche_911turbo_player
+  entityTemplatePath: sky\vehicles\lb_35gtrr\sky_lb35gtrr.ent
+  player_audio_resource: v_car_mizutani_shion_sport
+  traffic_audio_resource: v_car_mizutani_shion_traffic
+  appearanceName: sky_lb35gtrr_bronze
+  customizableAppearance: sky_lb35gtrr_bronze
+  destroyedAppearance: sky_lb35gtrr_bronze
+  displayName: LocKey#sky_lb35gtrr_bronze_name
+  icon: UIIcon.sky_lb35gtrr_bronze_icon
+  manufacturer: Vehicle.sky_lb_nissan
+  vehicleUIData: Vehicle.sky_lb35gtrr_data
+  twintoneModelName: None
+  hasVisualCustomization: True
+  hasUniqueCustomization: False
+  customizeCarRims: False
+  customizationMenuType: Partner
+  genericCustomizationMask: sky\vehicles\lb_35gtrr\textures\lb_vcc_mask.xbm
+  destruction:
+    $base: Vehicle.v_sport2_porsche_911turbo_inline8
+    doorDetachRules: []
+    detachableParts: []
+  vehWheelDimensionsSetup:
+    $type: VehicleWheelDimensionsSetup
+    frontPreset:
+      $type: VehicleWheelDimensionsPreset
+      tireRadius: 0.381108
+      rimRadius: 0.304668
+      tireWidth: 0.39858
+      wheelOffset: 0.0
+    backPreset:
+      $type: VehicleWheelDimensionsPreset
+      tireRadius: 0.381108
+      rimRadius: 0.304668
+      tireWidth: 0.39858
+      wheelOffset: 0.0
+  vehDriver_FPPCameraParams:
+    $base: Vehicle.v_sport2_porsche_911turbo_inline56
+    lookat_offset_vertical: 0.0273
+    enable_rear_view: True
+  vehEngineData: Vehicle.sky_lb35gtrr_engine
+  vehDriveModelData: Vehicle.sky_lb35gtrr_bronze_drive
+
+Vehicle.sky_lb35gtrr_nismo:
+  $base: Vehicle.sky_lb35gtrr_bronze
+  vehDriveModelData: Vehicle.sky_lb35gtrr_nismo_drive
+  appearanceName: sky_lb35gtrr_nismo
+  customizableAppearance: sky_lb35gtrr_nismo
+  destroyedAppearance: sky_lb35gtrr_nismo
+  displayName: LocKey#sky_lb35gtrr_nismo_name
+  icon: UIIcon.sky_lb35gtrr_nismo_icon
+  manufacturer: Vehicle.sky_lb_nissan
+  vehWheelDimensionsSetup:
+    $type: VehicleWheelDimensionsSetup
+    frontPreset:
+      $type: VehicleWheelDimensionsPreset
+      tireRadius: 0.381108
+      rimRadius: 0.281736
+      tireWidth: 0.39858
+      wheelOffset: 0.0
+    backPreset:
+      $type: VehicleWheelDimensionsPreset
+      tireRadius: 0.381108
+      rimRadius: 0.281736
+      tireWidth: 0.39858
+      wheelOffset: 0.0
+
+Vehicle.vehicle_list.list:
+  - !append Vehicle.sky_lb35gtrr_bronze
+  - !append Vehicle.sky_lb35gtrr_nismo
+
+Vehicle.sky_lb35gtrr_bronze.dealerPrice: 5000
+Vehicle.sky_lb35gtrr_bronze.dealerCred: 0
+Vehicle.sky_lb35gtrr_bronze.dealerAtlasPath: "sky\\vehicles\\dealer\\sky_lb35gtrr_dealer.inkatlas"
+Vehicle.sky_lb35gtrr_bronze.dealerPartName: "sky_lb35gtrr_dealer"
+
+Vehicle.sky_lb35gtrr_nismo.dealerPrice: 5000
+Vehicle.sky_lb35gtrr_nismo.dealerCred: 0
+Vehicle.sky_lb35gtrr_nismo.dealerAtlasPath: "sky\\vehicles\\dealer\\sky_lb35gtrr_dealer.inkatlas"
+Vehicle.sky_lb35gtrr_nismo.dealerPartName: "sky_lb35gtrr_dealer"
